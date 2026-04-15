@@ -1,0 +1,139 @@
+--1. O que é um Banco de Dados?
+--R=Banco de dados é onde armazena Dados ou informações.
+
+--2. Qual a diferença entre dado e informação?
+--R=Podemos dizer que dados é tudo aquilo que compõem para a criação de uma tabela de de dados.
+--Informações são as que estaram dentro dos dados.
+
+--3. O que é um SGBD? Cite um exemplo.
+--R= É um sistema que gerencia banco de dados. (SISTEMA DE GERENCIAMENTO DE BANCO DE DADOS) se não me engano.  SQL server?! como um aplicativo para criar varios bancos de dados.
+
+--4. Explique o que é uma chave primária (PRIMARY KEY).
+--R= É uma chave que é unica e ela só pode ser usada uma vez, e é normalmente usada quando relacionamos uma tabela com  outra.
+
+--PARTE 2 – MODELAGEM
+
+--Cenário:
+--Uma escola precisa armazenar informações de alunos e cursos.
+--Um aluno pode estar matriculado em vários cursos, e um curso pode ter vários alunos.
+
+--5. Identifique:
+--a) Entidades: "Alunos" e "cursos"
+--b) Tipo de relacionamento: FOREIGN KEY
+--c) Nome da tabela intermediária: "Escola"
+
+
+--PARTE 3 – SQL BÁSICO (3,0 pontos)
+--CREATE TABLE Alunos (
+--     id int IDENTITY (1,1) NOT NULL,
+--     Nome varchar(255) NULL,
+--     Idade int NULL,
+--     Cidade varchar(255) NULL
+--);
+
+--INSERT INTO Alunos (Nome, Idade, Cidade) VALUES
+--('Marina','20', 'Porto alegre'),
+--('Roberta','22', 'Garibaldi'),
+--('Bruna','19', 'Caxias do Sul'),
+--('Carla','17','Porto alegre'),
+--('Talita','18', 'Canelas'),
+--('Livia','25', 'Farroupilha');
+
+--6. Escreva o comando SQL para criar essa tabela:
+--R=CREATE TABLE 
+
+--7. Insira um aluno chamado "Carlos", 18 anos, da cidade "Caxias do Sul":
+--CREATE TABLE Alunos (
+--     id int IDENTITY (1,1) NOT NULL,
+--     Nome varchar(255) NULL,
+--     Idade int NULL,
+--     Cidade varchar(255) NULL
+--);
+
+--INSERT INTO Alunos (Nome, Idade, Cidade) VALUES
+--('Marina','20', 'Porto alegre'),
+--('Roberta','22', 'Garibaldi'),
+--('Bruna','19', 'Caxias do Sul'),
+--('Talita','17', 'Canelas'),
+--('Livia','25', 'Farroupilha'),
+--('Carlos','18','Caxias do Sul');
+
+--8. Liste todos os alunos cadastrados:
+--SELECT Nome
+--FROM Alunos
+
+--9. Liste apenas os alunos com idade maior que 18:
+--SELECT *
+--FROM Alunos
+--WHERE Idade >18;
+
+
+--PARTE 4 – CONSULTAS
+
+--Tabelas:
+--CREATE TABLE Clientes (
+--id int IDENTITY (1,1) NOT NULL,
+--Nome varchar (255) NULL
+--);
+
+--CREATE TABLE Pedidos (
+--id int PRIMARY KEY,
+--idClientes int,
+--Valor varchar (255) NULL
+--);
+
+--INSERT INTO Clientes (id, Nome) VALUES
+--('Ana'),
+--('Marina'),
+--('Roberta'),
+--('Bruna'),
+--('Carla'),
+--('Talita'),
+--('Livia');
+
+--INSERT INTO Pedidos ( id, idClientes, Valor)
+--('1', '200,00'),
+--('2', '100,00'),
+--('3', '300,00'),
+--('4','400,00'),
+--('5','500,00'),
+--('6', '600,00'),
+--('7','700,00');
+
+--10. Faça um SELECT com JOIN para listar o nome do cliente e o valor do pedido:
+--SELECT Clientes.Nome, Pedidos.Valor
+--FROM Clientes
+--JOIN Pedidos ON Clientes.idClientes = Pedidos.idClientes;
+
+
+--11. Qual a diferença entre INNER JOIN e LEFT JOIN?
+--R=INNER JOIN para relacionar uma tabela com a outra, eo LEFT JOIN, desculpe, eu não sei
+
+--PARTE 5 – DESAFIO
+
+--12. Escreva um comando SQL para:
+
+--Atualizar a cidade do aluno "Carlos" para "Porto Alegre":
+
+--CREATE TABLE Alunos (
+--     id int IDENTITY (1,1) NOT NULL,
+--     Nome varchar(255) NULL,
+--     Idade int NULL,
+--     Cidade varchar(255) NULL
+--);
+
+--INSERT INTO Alunos (Nome, Idade, Cidade) VALUES
+--('Marina','20', 'Porto alegre'),
+--('Roberta','22', 'Garibaldi'),
+--('Bruna','19', 'Caxias do Sul'),
+--('Talita','17', 'Canelas'),
+--('Livia','25', 'Farroupilha'),
+--('Carlos','18','Caxias do Sul');
+
+--SELECT * FROM Alunos
+--WHERE Nome = 'Caxias do sul'
+
+--SET
+--UPDATE Alunos
+--DataCadastro = GETDATE()
+--WHERE Nome = 'Porto Alegre'
